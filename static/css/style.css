@@ -1,0 +1,269 @@
+/* Lucky Star Academy Custom Styles */
+
+:root {
+    --primary-blue: #003366;
+    --primary-dark: #002244;
+    --success-green: #d4edda;
+    --info-blue: #cce5ff;
+    --warning-yellow: #fff3cd;
+    --info-cyan: #d1ecf1;
+    --secondary-brown: #e2d1c6;
+    --danger-red: #f8d7da;
+}
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--primary-blue) !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand, .nav-link {
+    color: white !important;
+}
+
+.nav-link:hover {
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 4px;
+}
+
+/* Cards */
+.card {
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border: none;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background-color: var(--primary-blue) !important;
+    color: white;
+    font-weight: 600;
+    border-radius: 8px 8px 0 0 !important;
+    padding: 12px 20px;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+/* Report Container */
+.report-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* School Header */
+.school-header h1 {
+    color: var(--primary-blue);
+    font-weight: bold;
+    font-size: 24px;
+    margin-bottom: 2px;
+}
+
+.school-header h3 {
+    color: #666;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.school-logo {
+    max-width: 80px;
+    max-height: 80px;
+    margin-bottom: 10px;
+}
+
+/* Student Info */
+.student-info {
+    font-size: 14px;
+    line-height: 1.8;
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.student-info .row {
+    margin-bottom: 5px;
+}
+
+/* Table Styles */
+.table {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: var(--primary-blue);
+    color: white;
+    font-weight: 600;
+    padding: 8px;
+    white-space: nowrap;
+}
+
+.table td, .table th {
+    padding: 6px 8px;
+    vertical-align: middle;
+}
+
+/* Remark Colors */
+.remark-excellent {
+    background-color: var(--success-green) !important;
+}
+
+.remark-very-good {
+    background-color: var(--info-blue) !important;
+}
+
+.remark-good {
+    background-color: var(--warning-yellow) !important;
+}
+
+.remark-credit {
+    background-color: var(--info-cyan) !important;
+}
+
+.remark-pass {
+    background-color: var(--secondary-brown) !important;
+}
+
+.remark-fail {
+    background-color: var(--danger-red) !important;
+}
+
+/* Attendance Section */
+.attendance-section {
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.attendance-section p {
+    margin-bottom: 3px;
+}
+
+/* Teacher Remarks */
+.teacher-remarks {
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.teacher-remarks p {
+    margin-bottom: 3px;
+}
+
+/* Fees Section */
+.fees-section h5 {
+    color: var(--primary-blue);
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.fees-section .table {
+    font-size: 12px;
+}
+
+.fees-section .table-active {
+    background-color: #e9ecef;
+    font-weight: bold;
+}
+
+/* Bank Details */
+.bank-details {
+    font-size: 11px;
+    line-height: 1.4;
+    color: #555;
+}
+
+.bank-details p {
+    margin-bottom: 2px;
+}
+
+/* Address */
+.address {
+    font-size: 10px;
+    color: #666;
+    border-top: 1px solid #dee2e6;
+    padding-top: 8px;
+    margin-top: 8px;
+}
+
+/* Form Styles */
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.2rem rgba(0,51,102,0.25);
+}
+
+/* Dashboard Cards */
+.stats-card {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #004488 100%);
+    color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* Print Styles */
+@media print {
+    @page {
+        size: landscape;
+        margin: 0.5in;
+    }
+    
+    body {
+        background-color: white;
+        padding: 0;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+    
+    .report-container {
+        box-shadow: none;
+        padding: 0;
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .school-header h1 {
+        font-size: 20px;
+    }
+    
+    .school-header h3 {
+        font-size: 16px;
+    }
+    
+    .student-info {
+        font-size: 12px;
+    }
+    
+    .table {
+        font-size: 11px;
+    }
+    
+    .table td, .table th {
+        padding: 4px;
+    }
+}

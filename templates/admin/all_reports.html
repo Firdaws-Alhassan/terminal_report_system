@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}All Reports (Admin){% endblock %}
+
+{% block content %}
+<div class="row mb-3">
+    <div class="col">
+        <h2><i class="fas fa-file-alt"></i> All Reports - Admin View</h2>
+    </div>
+    <div class="col text-end">
+        <button class="btn btn-success" onclick="exportToCSV()">
+            <i class="fas fa-file-csv"></i> Export CSV
+        </button>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">All Terminal Reports (All Teachers)</h5>
+        <div class="col-md-4">
+            <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Search..." onkeyup="searchReports()">
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover" id="reportsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student Name</th>
+                        <th>Class</th>
+                        <th>Teacher</th>
+                        <th>Term</th>
+                        <th>Year</th>
+                        <th>Average</th>
+                        <th>Position</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.id }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.student_class }}</td>
+                        <td>{{ student.teacher.full_name if student.teacher else 'N/A' }}</td>
+                        <td>{{ student.term }}</td>
+                        <td>{{ student.academic_year }}</td>
+                        <td>
+                            <span class="badge {% if student.average_score >= 80 %}bg-success
+                                               {% elif student.average_score >= 70 %}bg-primary
+                                               {% elif student.average_score >= 60 %}bg-warning
+                                               {% elif student.average_score >= 50 %}bg-info
+                                               {% else %}bg-danger{% endif %}">
+                                {{ student.average_score }}%
+                            </span>
+                        </td>
+                        <td>{{ student.overall_position }}</td>
+                        <td>{{ student.created_at.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <a href="{{ url_for('view_report', student_id=student.id) }}" class="btn btn-sm btn-info" title="View">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <a href="{{ url_for('edit_report', student_id=student.id) }}" class="btn btn-sm btn-warning" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{{ url_for('download_pdf', student_id=student.id) }}" class="btn btn-sm btn-success" title="Download PDF">
+                                <i class="fas fa-file-pdf"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+function searchReports() {
+    const input = document.getElementById('searchInput');
+    const filter = input.value.toUpperCase();
+    const table = document.getElementById('reportsTable');
+    const rows = table.getElementsByTagName('tr');
+    
+    for (let i = 1; i < rows.length; i++) {
+        const nameCell = rows[i].getElementsByTagName('td')[1]; // Student name column
+        const teacherCell = rows[i].getElementsByTagName('td')[3]; // Teacher column
+        
+        if (nameCell && teacherCell) {
+            const nameText = nameCell.textContent || nameCell.innerText;
+            const teacherText = teacherCell.textContent || teacherCell.innerText;
+            
+            if (nameText.toUpperCase().indexOf(filter) > -1 || teacherText.toUpperCase().indexOf(filter) > -1) {
+                rows[i].style.display = '';
+            } else {
+                rows[i].style.display = 'none';
+            }
+        }
+    }
+}
+
+function exportToCSV() {
+    const table = document.getElementById('reportsTable');
+    const rows = table.querySelectorAll('tr');
+    const csv = [];
+    
+    for (let row of rows) {
+        const cells = row.querySelectorAll('td, th');
+        if (cells.length > 0) {
+            const rowData = [];
+            for (let cell of cells) {
+                // Skip action buttons column
+                if (cell.cellIndex < 9) {
+                    rowData.push('"' + cell.innerText.replace(/"/g, '""') + '"');
+                }
+            }
+            csv.push(rowData.join(','));
+        }
+    }
+    
+    const csvContent = csv.join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'all_reports.csv';
+    a.click();
+}
+</script>
+{% endblock %}

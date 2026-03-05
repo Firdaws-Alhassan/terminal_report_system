@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}System Settings{% endblock %}
+
+{% block content %}
+<div class="row mb-3">
+    <div class="col">
+        <h2><i class="fas fa-sliders-h"></i> System Settings</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">School Information</h5>
+            </div>
+            <div class="card-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">School Name</label>
+                        <input type="text" class="form-control" value="LUCKY STAR ACADEMY" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">School Address</label>
+                        <textarea class="form-control" rows="3" readonly>Locate our Campuses at Nayifilong behind Adalachi Biznes World and Kpatuya Adjacent Kpatuya Zaachi Palace, near Dagbon State Snr. High Tech. Sch. P.O. Box YD 154, Yendi, Northern Region, Ghana, W/Africa.</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Contact Numbers</label>
+                        <input type="text" class="form-control" value="024-042-3100 / 024-048-5954 / 0547646286" readonly>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Bank Details</h5>
+            </div>
+            <div class="card-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Bank Name</label>
+                        <input type="text" class="form-control" value="Baobab Microfinance Co.Ltd., Yendi Branch" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Account Number</label>
+                        <input type="text" class="form-control" value="161-050-102-53-76" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Account Name</label>
+                        <input type="text" class="form-control" value="LUCKY STAR ACADEMY" readonly>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Removed the statistics section that was causing the error -->
+{% endblock %}

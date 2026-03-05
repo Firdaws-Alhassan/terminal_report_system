@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}View Report{% endblock %}
+
+{% block content %}
+<div class="row mb-3">
+    <div class="col">
+        <h2><i class="fas fa-file-alt"></i> Terminal Report</h2>
+    </div>
+    <div class="col text-end">
+        <a href="{{ url_for('edit_report', student_id=student.id) }}" class="btn btn-warning">
+            <i class="fas fa-edit"></i> Edit
+        </a>
+        <a href="{{ url_for('download_pdf', student_id=student.id) }}" class="btn btn-success">
+            <i class="fas fa-file-pdf"></i> Download PDF
+        </a>
+        <button onclick="window.print()" class="btn btn-secondary">
+            <i class="fas fa-print"></i> Print
+        </button>
+    </div>
+</div>
+
+<!-- Report Container - Landscape Layout -->
+<div class="report-container" id="reportContent">
+    <!-- School Header -->
+    <div class="school-header text-center mb-3">
+        {% if student.school_logo %}
+        <img src="{{ url_for('static', filename=student.school_logo) }}" alt="School Logo" class="school-logo">
+        {% endif %}
+        <h1>LUCKY STAR ACADEMY</h1>
+        <h3>STUDENT'S TERMINAL REPORT</h3>
+    </div>
+
+    <!-- Student Info -->
+    <div class="student-info mb-3">
+        <div class="row">
+            <div class="col-md-4"><strong>Name:</strong> {{ student.name }}</div>
+            <div class="col-md-4"><strong>Gender:</strong> {{ student.gender }}</div>
+            <div class="col-md-4"><strong>Class:</strong> {{ student.student_class }}</div>
+        </div>
+        <div class="row">
+            <div class="col-md-4"><strong>Term:</strong> {{ student.term }}</div>
+            <div class="col-md-4"><strong>Academic Year:</strong> {{ student.academic_year }}</div>
+            <div class="col-md-4"><strong>Vacation Date:</strong> {{ student.vacation_date }}</div>
+        </div>
+        <div class="row">
+            <div class="col-md-4"><strong>Next Term:</strong> {{ student.next_term_date }}</div>
+            <div class="col-md-4"><strong>Average Score:</strong> {{ student.average_score }}%</div>
+            <div class="col-md-4"><strong>Overall Position:</strong> {{ student.overall_position }}</div>
+        </div>
+    </div>
+
+    <!-- Subjects Table -->
+    <div class="table-responsive mb-3">
+        <table class="table table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>SUBJECT</th>
+                    <th>CLASS SCORE (30%)</th>
+                    <th>EXAMS SCORE (70%)</th>
+                    <th>TOTAL SCORE (100%)</th>
+                    <th>POSITION</th>
+                    <th>REMARKS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for subject in subjects %}
+                <tr class="remark-{{ subject.remarks|lower|replace(' ', '-') }}">
+                    <td>{{ subject.name }}</td>
+                    <td>{{ subject.class_score }}</td>
+                    <td>{{ subject.exam_total|round(1) }}</td>
+                    <td>{{ subject.total_score|round(1) }}</td>
+                    <td>{{ subject.position }}</td>
+                    <td>{{ subject.remarks }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Attendance & Behavior -->
+    <div class="attendance-section mb-3">
+        <p><strong>ATTENDANCE:</strong> {{ student.attendance_present }} DAYS OUT OF {{ student.attendance_total }} DAYS.</p>
+        <p><strong>ATTITUDE:</strong> {{ student.attitude }}</p>
+        <p><strong>WEAKNESS THAT NEEDS IMPROVEMENT:</strong> {{ student.weakness }}</p>
+    </div>
+
+    <!-- Teacher's Remarks -->
+    <div class="teacher-remarks mb-3">
+        <p><strong>CLASS TEACHER'S OVERALL REMARKS:</strong> {{ student.overall_remark }}</p>
+        <p><strong>CLASS TEACHER NAME:</strong> {{ student.teacher_name }} | <strong>SIGNATURE:</strong> {{ student.signature }} | <strong>CONTACT:</strong> {{ student.teacher_contact }}</p>
+    </div>
+
+    <!-- Fees Section -->
+    <div class="fees-section">
+        <h5>SCHOOL FEES/BILLS INFORMATION</h5>
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>ITEM</th>
+                    <th>AMOUNT(GHS)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Current School Fees Owed</td>
+                    <td class="text-end">{{ "%.2f"|format(student.current_fees) }}</td>
+                </tr>
+                <tr>
+                    <td>Next Term School Fees</td>
+                    <td class="text-end">{{ "%.2f"|format(student.next_term_fees) }}</td>
+                </tr>
+                <tr>
+                    <td>Graduation/Awards levy</td>
+                    <td class="text-end">{{ "%.2f"|format(student.graduation_levy) }}</td>
+                </tr>
+                <tr class="table-active fw-bold">
+                    <td>Total Fees</td>
+                    <td class="text-end">{{ "%.2f"|format(student.total_fees) }}</td>
+                </tr>
+                <tr>
+                    <td>Feeding Fees</td>
+                    <td class="text-end">{{ "%.2f"|format(student.feeding_fees) }}</td>
+                </tr>
+                <tr>
+                    <td>Islamic Studies Fees</td>
+                    <td class="text-end">{{ "%.2f"|format(student.islamic_fees) }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Bank Details -->
+    <div class="bank-details mt-3 small">
+        <p>Please Pay fees at the School Administration, or at bank: Baobab Microfinance Co.Ltd., Yendi Branch</p>
+        <p>Bank Account No: 161-050-102-53-76</p>
+        <p>Signed: Mr. Abdul-Rauf Yakubu Tel: 024-443-2813  Cont: 024-443-2813</p>
+    </div>
+
+    <!-- Address -->
+    <div class="address small text-center mt-3">
+        <p>Locate our Campuses at Nayifilong behind Adalachi Biznes World and Kpatuya Adjacent Kpatuya Zaachi Palace, near Dagbon State Snr. High Tech. Sch. P.O. Box YD 154, Yendi, Northern Region, Ghana, W/Africa. Tel: 024-042-3100 /024-048-5954 /0547646286</p>
+    </div>
+</div>
+
+<style>
+    @media print {
+        .btn, .navbar {
+            display: none !important;
+        }
+        .report-container {
+            padding: 0.5in;
+        }
+    }
+</style>
+{% endblock %}
